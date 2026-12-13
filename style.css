@@ -5,24 +5,27 @@
 
 body {
     min-height: 100vh;
-    display: grid;
-    place-items: center;
+    padding: 48px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     color: #171717;
-    font: 16px Arial, sans-serif;
+    font: 18px Arial, sans-serif;
     background: url("assets/bg.png") center / cover fixed;
 }
 
 .container {
-    width: min(100% - 32px, 540px);
+    width: min(100% - 48px, 1000px);
+    margin: auto;
     display: flex;
     flex-direction: column;
     align-items: stretch;
 }
 
 .avatar {
-    width: 80px;
-    height: 80px;
-    margin: 0 auto 8px;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 12px;
     display: grid;
     place-items: center;
     border: 1px solid #777;
@@ -38,7 +41,7 @@ body {
 }
 
 .profile {
-    margin-bottom: 36px;
+    margin-bottom: 48px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -47,28 +50,31 @@ body {
 .profile h1,
 .profile p {
     margin: 0;
-    font-size: 13px;
+    font-size: 20px;
     font-weight: 400;
 }
 
-.profile p { margin-top: 9px; }
+.profile h1 { font-size: 26px; }
+.profile p { margin-top: 12px; }
 
 .links {
+    width: min(100%, 720px);
+    margin: 0 auto;
     display: grid;
-    gap: 8px;
+    gap: 12px;
 }
 
 .links a {
     width: 100%;
-    min-height: 56px;
-    padding: 16px 24px;
+    min-height: 72px;
+    padding: 20px 28px;
     display: flex;
     align-items: center;
     justify-content: center;
     border: 1px solid #999;
     border-radius: 8px;
     color: inherit;
-    font-size: 13px;
+    font-size: 18px;
     font-weight: 700;
     text-decoration: none;
     background: rgb(255 255 255 / 35%);
@@ -78,41 +84,53 @@ body {
 .links a:focus-visible { background: rgb(255 255 255 / 65%); }
 
 .social {
-    margin-top: 40px;
+    margin-top: 48px;
     display: flex;
     justify-content: center;
-    gap: 24px;
+    gap: 32px;
 }
 
 .social a {
     color: inherit;
-    font-size: 17px;
+    font-size: 20px;
     font-weight: 700;
     text-decoration: none;
 }
 
-.social img { width: 24px; height: 24px; }
+.social img { width: 32px; height: 32px; }
 
 .content {
     display: flex;
     flex-direction: row;
-    gap: 24px;
+    gap: 32px;
+}
+
+.content:not(.projects-grid):not(.certificates-grid) {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px;
+    flex-direction: column;
+    gap: 16px;
+    border: 1px solid #999;
+    border-radius: 12px;
+    line-height: 1.7;
+    background: rgb(255 255 255 / 45%);
 }
 
 .card {
     flex: 1 1 0;
     min-width: 0;
-    padding: 24px;
+    padding: 32px;
     border: 1px solid #999;
     border-radius: 8px;
-    line-height: 1.6;
+    line-height: 1.7;
     background: rgb(255 255 255 / 45%);
 }
 
 
 .card img {
     width: 100%;
-    height: 180px;
+    height: 240px;
     display: block;
     object-fit: contain;
     border-radius: 4px;
@@ -128,10 +146,10 @@ body {
     color: inherit;
     text-decoration: none;
 }
-.project-card span { font-size: 13px; }
+.project-card span { font-size: 18px; }
 .project-card:hover span,
 .project-card:focus-visible span { text-decoration: underline; }
-.back-link { color: inherit; font-size: 13px; }
+.back-link { color: inherit; font-size: 18px; }
 
 .empty-state {
     margin-top: 16px;
@@ -142,8 +160,21 @@ body {
     background: rgb(255 255 255 / 35%);
 }
 
-@media (max-width: 480px) {
-    .container { width: calc(100% - 24px); }
+@media (max-width: 700px) {
+    body { padding: 32px 0; }
+    .container { width: calc(100% - 32px); }
+    .profile { margin-bottom: 36px; }
+    .profile h1 { font-size: 22px; }
+    .profile p { font-size: 17px; }
     .content { flex-direction: column; }
-    .card img { height: 200px; }
+    .content:not(.projects-grid):not(.certificates-grid) { padding: 24px; }
+    .card { padding: 24px; }
+    .card img { height: 220px; }
+}
+
+@media (max-width: 420px) {
+    .avatar { width: 104px; height: 104px; }
+    .profile h1 { font-size: 20px; }
+    .links a { min-height: 64px; padding: 16px; }
+    .social { margin-top: 36px; }
 }
