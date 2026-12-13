@@ -139,6 +139,10 @@ body {
 .card p { margin-top: 12px; }
 .certificates-grid .card { display: flex; flex-direction: column; }
 .certificates-grid .card p { margin-top: auto; padding-top: 12px; }
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .projects-grid .project-card {
     position: relative;
     display: flex;
