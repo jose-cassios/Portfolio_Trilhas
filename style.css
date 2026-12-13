@@ -140,6 +140,7 @@ body {
 .certificates-grid .card { display: flex; flex-direction: column; }
 .certificates-grid .card p { margin-top: auto; padding-top: 12px; }
 .projects-grid .project-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -149,6 +150,26 @@ body {
 .project-card span { font-size: 18px; }
 .project-card:hover span,
 .project-card:focus-visible span { text-decoration: underline; }
+.project-description {
+    position: absolute;
+    inset: 24px;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    border-radius: 4px;
+    background: rgb(255 255 255 / 95%);
+    font-size: 18px;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+.project-card:hover .project-description,
+.project-card:focus-visible .project-description {
+    opacity: 1;
+    visibility: visible;
+}
 .back-link { color: inherit; font-size: 18px; }
 
 .empty-state {
